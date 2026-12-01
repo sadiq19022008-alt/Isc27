@@ -2,824 +2,990 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISC 2027 Board Tracker</title>
-
-  <!-- Google Fonts: Inter & Noto Sans Bengali for crisp English + Bengali rendering -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Custom Configuration for Mixed Pink Shades -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
-          },
-          colors: {
-            blush: '#FFF5F8',
-            roseborder: '#FBCFE8',
-            berry: '#DB2777',
-            coralpink: '#FB7185',
-            orchid: '#C084FC',
-            peachrose: '#FDA4AF',
-            plum: '#3B0726',
-            plumsoft: '#6B2148',
-          },
-        },
-      },
-    };
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ishita's ISC 2027 Board Tracker</title>
   <style>
-    /* Smooth scrolling and subtle custom pink aesthetics */
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff0f6 0%, #ffe3ec 45%, #ffd6e7 100%);
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 133, 179, 0.35);
+      --pink-primary: #e6397a;
+      --pink-deep: #b81d5b;
+      --pink-mid: #ff6b9d;
+      --pink-soft: #ffc2d9;
+      --pink-tint: #fff0f6;
+      --text-main: #3b1224;
+      --text-muted: #7a445c;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --shadow: 0 10px 28px rgba(184, 29, 91, 0.12);
     }
-    body {
-      background-color: #FFF5F8;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(251, 113, 133, 0.16) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(192, 132, 252, 0.16) 0px, transparent 50%),
-        radial-gradient(at 50% 100%, rgba(253, 164, 175, 0.18) 0px, transparent 50%);
-      background-attachment: fixed;
-      color: #3B0726;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Glassmorphic card surface */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid #FBCFE8;
-      box-shadow: 0 8px 24px -6px rgba(219, 39, 119, 0.08);
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 14px 14px 86px;
+      line-height: 1.45;
     }
 
-    /* Hide scrollbars cleanly on horizontal pill containers */
-    .no-scrollbar::-webkit-scrollbar {
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Header & Countdown Card */
+    .hero-card {
+      background: linear-gradient(135deg, #d62469 0%, #f05994 55%, #ff85b3 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 30px rgba(214, 36, 105, 0.28);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      top: -50px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .cd-lbl {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+
+    .overall-bar-wrap {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .overall-bar-fill {
+      background: #fff;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .hero-stats-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 10px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--pink-primary), var(--pink-mid));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(230, 57, 122, 0.3);
+    }
+
+    .tab-panel {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Subject Filter Pills */
+    .subject-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
 
-    /* Subtle pop animation for mastery checkmarks */
-    @keyframes popIn {
-      0% { transform: scale(0.7); opacity: 0; }
-      70% { transform: scale(1.12); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
+    .subject-pills::-webkit-scrollbar {
+      display: none;
     }
-    .animate-pop {
-      animation: popIn 0.28s ease-out forwards;
+
+    .subj-pill {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-strong);
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .subj-pill.active {
+      background: var(--pink-primary);
+      color: #fff;
+      border-color: var(--pink-primary);
+    }
+
+    /* Subject Card */
+    .subject-block {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .subj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .subj-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--pink-deep);
+    }
+
+    .subj-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--pink-tint);
+      color: var(--pink-primary);
+      border: 1px solid var(--pink-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .subj-pct {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--pink-primary);
+    }
+
+    .mini-bar {
+      height: 7px;
+      background: #ffe0ed;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink-primary), var(--pink-mid));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .chapter-item {
+      padding: 10px 0;
+      border-top: 1px solid rgba(255, 133, 179, 0.22);
+    }
+
+    .chapter-item:first-of-type {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .ch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ch-title {
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ch-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ch-badge-done {
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .step-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .step-btn {
+      border: 1.5px solid #f5b8d0;
+      background: #fff7fa;
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .step-btn.checked {
+      background: linear-gradient(135deg, #ff4d8d, #e6397a);
+      color: #fff;
+      border-color: #e6397a;
+      box-shadow: 0 3px 8px rgba(230, 57, 122, 0.22);
+    }
+
+    /* Study Time Log Styles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--pink-primary);
+      display: block;
+    }
+
+    .kpi-lbl {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .goal-box {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .goal-edit-btn {
+      background: var(--pink-tint);
+      color: var(--pink-primary);
+      border: 1px solid var(--pink-soft);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1.5px solid #f3b6ce;
+      background: #fff;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--pink-primary);
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .chip-btn {
+      background: var(--pink-tint);
+      border: 1px solid var(--pink-soft);
+      color: var(--pink-deep);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip-btn:active {
+      background: var(--pink-primary);
+      color: #fff;
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, var(--pink-primary), var(--pink-mid));
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(230, 57, 122, 0.28);
+      margin-top: 10px;
+      transition: transform 0.12s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .subj-hour-row {
+      margin-bottom: 10px;
+    }
+
+    .subj-hour-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      background: #fff;
+      border: 1px solid #ffd1e3;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .log-subj {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+    }
+
+    .log-meta {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .log-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .log-dur {
+      background: var(--pink-tint);
+      color: var(--pink-primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-soft);
+    }
+
+    .del-btn {
+      border: none;
+      background: #ffe4e6;
+      color: #e11d48;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Timer Card */
+    .timer-display {
+      font-size: 3rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--pink-primary);
+      letter-spacing: 0.04em;
+      margin: 14px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--pink-soft);
+      background: #fff;
+      color: var(--pink-deep);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--pink-primary);
+      color: #fff;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sec-btn {
+      border: 1.5px solid var(--pink-primary);
+      background: #fff;
+      color: var(--pink-primary);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 11px;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .backup-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .small-outline {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--pink-deep);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 16px 8px;
     }
   </style>
 </head>
-
-<body class="min-h-screen font-sans antialiased text-plum selection:bg-pink-200 selection:text-plum pb-16">
-  <!-- Main Container -->
-  <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
-
-    <!-- ==================== LIVE COUNTDOWN & HERO HEADER ==================== -->
-    <header class="glass-card rounded-3xl p-4 sm:p-6 mb-5 relative overflow-hidden">
-      <!-- Decorative top accent bar -->
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-pink-500 via-rose-400 to-fuchsia-500"></div>
-
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <!-- Title & First Exam Badge -->
+<body>
+  <div class="container">
+    <!-- Hero Countdown -->
+    <div class="hero-card">
+      <div class="hero-top">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-100/90 border border-pink-200 text-xs font-semibold text-pink-700 mb-2">
-            <span class="w-2 h-2 rounded-full bg-pink-600 animate-pulse"></span>
-            Class XII • First Exam: Feb 10, 2027 (2:00 PM)
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-pink-700 via-rose-600 to-fuchsia-600 bg-clip-text text-transparent">
-            ISC 2027 Board Tracker
-          </h1>
-          <p class="text-xs sm:text-sm text-plumsoft mt-1 font-medium">
-            Stay consistent, track every chapter, and shine in your boards!
-          </p>
+          <div class="hero-title">Ishita's ISC 2027 Tracker</div>
+          <div class="hero-sub">Commerce + Computerised Accountancy • Target: Feb 10, 2027</div>
         </div>
+        <span class="badge-pill" id="hero-hours-badge">0.0h Logged</span>
+      </div>
 
-        <!-- Live Countdown Tiles -->
-        <div class="grid grid-cols-4 gap-2 sm:gap-2.5 shrink-0" aria-label="Countdown to first board exam">
-          <div class="bg-gradient-to-br from-pink-600 to-rose-500 text-white rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-center shadow-sm">
-            <div id="cd-days" class="text-lg sm:text-2xl font-extrabold leading-none">--</div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-wider opacity-90 mt-1 font-semibold">Days</div>
-          </div>
-          <div class="bg-gradient-to-br from-rose-500 to-pink-500 text-white rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-center shadow-sm">
-            <div id="cd-hours" class="text-lg sm:text-2xl font-extrabold leading-none">--</div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-wider opacity-90 mt-1 font-semibold">Hours</div>
-          </div>
-          <div class="bg-gradient-to-br from-fuchsia-500 to-pink-500 text-white rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-center shadow-sm">
-            <div id="cd-mins" class="text-lg sm:text-2xl font-extrabold leading-none">--</div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-wider opacity-90 mt-1 font-semibold">Mins</div>
-          </div>
-          <div class="bg-gradient-to-br from-purple-400 to-fuchsia-500 text-white rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-center shadow-sm">
-            <div id="cd-secs" class="text-lg sm:text-2xl font-extrabold leading-none">--</div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-wider opacity-90 mt-1 font-semibold">Secs</div>
-          </div>
+      <div class="countdown-grid">
+        <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-lbl">Mins</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-lbl">Secs</span></div>
+      </div>
+
+      <div class="overall-bar-wrap">
+        <div class="overall-bar-fill" id="overall-fill"></div>
+      </div>
+      <div class="hero-stats-row">
+        <span id="overall-text">Syllabus Mastery: 0%</span>
+        <span id="today-hero-text">Today: 0h 0m</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('syllabus', this)">Syllabus</button>
+      <button class="tab-btn" onclick="switchTab('timelog', this)">Study Time Log</button>
+      <button class="tab-btn" onclick="switchTab('timer', this)">Focus Timer</button>
+    </div>
+
+    <!-- TAB 1: SYLLABUS TRACKER -->
+    <div id="tab-syllabus" class="tab-panel active">
+      <div class="subject-pills" id="subject-pills"></div>
+      <div id="syllabus-container"></div>
+    </div>
+
+    <!-- TAB 2: STUDY TIME LOG -->
+    <div id="tab-timelog" class="tab-panel">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-val" id="kpi-today">0h 0m</span>
+          <span class="kpi-lbl">Today's Study</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val" id="kpi-week">0h 0m</span>
+          <span class="kpi-lbl">Last 7 Days</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val" id="kpi-total">0h 0m</span>
+          <span class="kpi-lbl">Total Hours</span>
         </div>
       </div>
 
-      <!-- Overall Progress Bar & Mastered Counter -->
-      <div class="mt-5 pt-4 border-t border-pink-100">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs sm:text-sm font-bold text-plum">Overall Syllabus Progress</span>
-            <span id="overall-mastered-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 border border-pink-200">
-              0 / 0 Mastered
-            </span>
+      <div class="goal-box">
+        <div class="goal-top">
+          <span id="goal-label">Daily Goal: 0h 0m / 5h 0m (0%)</span>
+          <button class="goal-edit-btn" onclick="editDailyGoal()">Set Goal</button>
+        </div>
+        <div class="mini-bar" style="margin-bottom:0;">
+          <div class="mini-bar-fill" id="goal-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Add Study Log Form -->
+      <div class="card">
+        <div class="card-title">Log Study Session</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="log-date">Date</label>
+            <input type="date" id="log-date" />
           </div>
-          <span id="overall-percent-text" class="text-sm sm:text-base font-extrabold text-pink-700">0%</span>
-        </div>
-
-        <div class="w-full h-3.5 bg-pink-100 rounded-full overflow-hidden p-0.5 border border-pink-200/70">
-          <div id="overall-progress-bar" class="h-full rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 transition-all duration-500 ease-out" style="width: 0%;"></div>
-        </div>
-
-        <!-- Motivational Quote Rotator -->
-        <div class="mt-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-pink-50 via-rose-50 to-fuchsia-50 border border-pink-200/80 rounded-2xl px-3.5 py-2.5">
-          <p id="quote-text" class="text-xs sm:text-sm italic text-plumsoft font-medium leading-snug">
-            "Small daily progress adds up to extraordinary board results."
-          </p>
-          <button id="next-quote-btn" type="button" title="New quote" aria-label="Show next motivational quote"
-            class="shrink-0 p-2 rounded-xl bg-white/90 hover:bg-pink-100 text-pink-600 border border-pink-200 transition active:scale-95">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- ==================== PRIMARY NAVIGATION TABS ==================== -->
-    <nav class="sticky top-2 z-30 mb-5" aria-label="Main sections">
-      <div class="glass-card rounded-2xl p-1.5 grid grid-cols-4 gap-1.5 shadow-md">
-        <button data-view="overview" class="nav-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-          <span>🌸</span><span>Overview</span>
-        </button>
-        <button data-view="subjects" class="nav-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-          <span>📚</span><span>Subjects</span>
-        </button>
-        <button data-view="timetable" class="nav-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-          <span>🗓️</span><span>Timetable</span>
-        </button>
-        <button data-view="focus" class="nav-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-          <span>⏱️</span><span>Focus</span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- ==================== VIEW 1: AT-A-GLANCE SUBJECT OVERVIEW ==================== -->
-    <section id="view-overview" class="view-section space-y-5">
-      <!-- Quick Priority Callout Banner -->
-      <div class="rounded-2xl p-4 bg-gradient-to-r from-rose-500 via-pink-600 to-fuchsia-600 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-start gap-3">
-          <div class="text-2xl leading-none mt-0.5">💡</div>
-          <div>
-            <h2 class="font-bold text-sm sm:text-base">Smart Strategy Reminder</h2>
-            <p class="text-xs sm:text-sm text-pink-50 mt-0.5">
-              <strong>Psychology</strong> has only <strong>1 gap day</strong> after Commerce (Mar 29 → Mar 31). Finish Psychology early, and tap any subject card below to start checking off chapters!
-            </p>
+          <div class="form-group">
+            <label for="log-subject">Subject</label>
+            <select id="log-subject"></select>
           </div>
-        </div>
-        <button onclick="openSubject('psychology')" type="button"
-          class="shrink-0 px-4 py-2 rounded-xl bg-white text-pink-700 font-bold text-xs sm:text-sm hover:bg-pink-50 transition active:scale-95 shadow-sm">
-          Open Psychology →
-        </button>
-      </div>
-
-      <!-- Subject Cards Grid -->
-      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: INTERACTIVE SUBJECT TRACKER ==================== -->
-    <section id="view-subjects" class="view-section hidden space-y-4">
-      <!-- Horizontal Scrollable Subject Pill Selector -->
-      <div class="glass-card rounded-2xl p-2">
-        <div id="subject-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-
-      <!-- Active Subject Header Card -->
-      <div id="active-subject-header" class="glass-card rounded-3xl p-4 sm:p-5">
-        <!-- Populated dynamically via JS -->
-      </div>
-
-      <!-- Search & Filter Controls -->
-      <div class="glass-card rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <!-- Search Input -->
-        <div class="relative flex-1">
-          <svg class="w-4 h-4 text-pink-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-          </svg>
-          <input id="chapter-search" type="text" placeholder="Search chapters or topics..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-pink-50/70 border border-pink-200 text-sm text-plum placeholder-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white transition" />
-        </div>
-
-        <!-- Filter Pills -->
-        <div class="flex items-center gap-1.5 bg-pink-50 p-1 rounded-xl border border-pink-200/80 self-start sm:self-auto">
-          <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">All</button>
-          <button data-filter="inprogress" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">In Progress</button>
-          <button data-filter="mastered" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">Mastered</button>
-        </div>
-      </div>
-
-      <!-- Legend for 3-Step Mastery -->
-      <div class="flex flex-wrap items-center justify-between gap-2 px-2 text-xs text-plumsoft font-medium">
-        <div class="flex items-center gap-3 flex-wrap">
-          <span>Tap all 3 steps to master a chapter:</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span><strong>Read</strong> (Notes)</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span><strong>PYQ</strong> (Practice)</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-fuchsia-500"></span><strong>Rev</strong> (Revision)</span>
-        </div>
-      </div>
-
-      <!-- Chapters List Container -->
-      <div id="chapters-container" class="space-y-4">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: ISC 2027 EXAM TIMETABLE ==================== -->
-    <section id="view-timetable" class="view-section hidden space-y-4">
-      <div class="glass-card rounded-3xl p-4 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-plum">ISC 2027 Exam Timetable</h2>
-            <p class="text-xs sm:text-sm text-plumsoft mt-0.5">All exams start at <strong>2:00 PM</strong>. Plan your gap days smartly!</p>
+          <div class="form-group">
+            <label for="log-hours">Hours</label>
+            <input type="number" id="log-hours" min="0" max="18" value="1" />
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-100 text-pink-700 text-xs font-bold border border-pink-200 self-start">
-            7 Exam Papers • Feb 10 – Mar 31
-          </span>
-        </div>
-
-        <!-- Psychology Alert Banner -->
-        <div class="mb-5 rounded-2xl p-4 bg-gradient-to-r from-rose-100 via-pink-100 to-fuchsia-100 border-2 border-rose-400 flex items-start gap-3">
-          <div class="text-xl shrink-0">⚠️</div>
-          <div>
-            <p class="text-sm font-extrabold text-rose-800">Critical Gap-Day Alert: Psychology (Mar 31)</p>
-            <p class="text-xs sm:text-sm text-plumsoft mt-0.5">
-              Only <strong>1 gap day</strong> between Commerce (Mar 29) and Psychology (Mar 31)! Use part of the 17-day gap before Commerce to fully revise Psychology.
-            </p>
+          <div class="form-group">
+            <label for="log-mins">Minutes</label>
+            <input type="number" id="log-mins" min="0" max="59" step="5" value="0" />
           </div>
-        </div>
-
-        <!-- Timetable Cards -->
-        <div id="timetable-list" class="space-y-3">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 4: FOCUS TIMER & DAILY GOALS ==================== -->
-    <section id="view-focus" class="view-section hidden space-y-5">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-        <!-- Pomodoro Focus Timer Card -->
-        <div class="glass-card rounded-3xl p-5 flex flex-col items-center text-center">
-          <div class="w-full flex items-center justify-between mb-4">
-            <h2 class="text-lg font-extrabold text-plum">🌸 Study Focus Timer</h2>
-            <span id="timer-status-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">Ready</span>
-          </div>
-
-          <!-- Preset Mode Buttons -->
-          <div class="grid grid-cols-4 gap-1.5 w-full mb-5">
-            <button data-minutes="25" data-label="Focus 25m" class="timer-preset-btn py-2 px-1 rounded-xl text-xs font-bold border transition">25m Focus</button>
-            <button data-minutes="50" data-label="Deep 50m" class="timer-preset-btn py-2 px-1 rounded-xl text-xs font-bold border transition">50m Focus</button>
-            <button data-minutes="5" data-label="Break 5m" class="timer-preset-btn py-2 px-1 rounded-xl text-xs font-bold border transition">5m Break</button>
-            <button data-minutes="10" data-label="Break 10m" class="timer-preset-btn py-2 px-1 rounded-xl text-xs font-bold border transition">10m Break</button>
-          </div>
-
-          <!-- Circular Timer Display -->
-          <div class="w-48 h-48 rounded-full bg-gradient-to-br from-pink-100 via-rose-50 to-fuchsia-100 border-4 border-pink-300 shadow-inner flex flex-col items-center justify-center mb-5">
-            <div id="timer-display" class="text-4xl font-extrabold tracking-tight text-plum tabular-nums">25:00</div>
-            <div id="timer-mode-label" class="text-xs font-semibold text-pink-600 mt-1">Focus Session</div>
-          </div>
-
-          <!-- Start / Pause / Reset Controls -->
-          <div class="flex items-center gap-2.5 w-full">
-            <button id="timer-start-btn" type="button"
-              class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-700 hover:to-rose-600 text-white font-bold text-sm shadow-md transition active:scale-95">
-              Start
-            </button>
-            <button id="timer-pause-btn" type="button"
-              class="py-3 px-4 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-800 font-bold text-sm border border-pink-200 transition active:scale-95">
-              Pause
-            </button>
-            <button id="timer-reset-btn" type="button"
-              class="py-3 px-4 rounded-2xl bg-white hover:bg-pink-50 text-plumsoft font-bold text-sm border border-pink-200 transition active:scale-95">
-              Reset
-            </button>
-          </div>
-        </div>
-
-        <!-- Daily Goals Checklist Card -->
-        <div class="glass-card rounded-3xl p-5 flex flex-col">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h2 class="text-lg font-extrabold text-plum">✨ Today's Study Targets</h2>
-              <p class="text-xs text-plumsoft">Set 3–5 clear goals for today</p>
+          <div class="form-group full">
+            <label>Quick Duration Chips</label>
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" onclick="setDuration(0,30)">+ 30m</button>
+              <button type="button" class="chip-btn" onclick="setDuration(0,45)">+ 45m</button>
+              <button type="button" class="chip-btn" onclick="setDuration(1,0)">+ 1h</button>
+              <button type="button" class="chip-btn" onclick="setDuration(1,30)">+ 1h 30m</button>
+              <button type="button" class="chip-btn" onclick="setDuration(2,0)">+ 2h</button>
             </div>
-            <span id="goals-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-fuchsia-100 text-fuchsia-700">0 Done</span>
           </div>
-
-          <!-- Add Goal Form -->
-          <form id="goal-form" class="flex items-center gap-2 mb-4">
-            <input id="goal-input" type="text" maxlength="100" placeholder="e.g., Solve 2 Cash Flow PYQs..."
-              class="flex-1 px-3.5 py-2.5 rounded-xl bg-pink-50/70 border border-pink-200 text-sm text-plum placeholder-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white transition" />
-            <button type="submit"
-              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-fuchsia-500 text-white font-bold text-sm shadow-sm hover:opacity-95 transition active:scale-95">
-              Add
-            </button>
-          </form>
-
-          <!-- Goals List -->
-          <div id="goals-list" class="space-y-2 flex-1 overflow-y-auto max-h-72 pr-1">
-            <!-- Populated dynamically via JS -->
+          <div class="form-group full">
+            <label for="log-topic">Topic / Chapter Studied (Optional)</label>
+            <input type="text" id="log-topic" placeholder="e.g., SQL Queries, Partnership Admission, Macbeth Act 3..." />
           </div>
         </div>
+        <button class="primary-btn" onclick="addManualLog()">+ Save Study Hours</button>
       </div>
 
-      <!-- Data & Reset Controls Card -->
-      <div class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h3 class="text-sm sm:text-base font-extrabold text-plum">Auto-Save & Reset Progress</h3>
-          <p class="text-xs text-plumsoft mt-0.5">
-            All chapter checkmarks and daily targets are automatically saved in this browser. You can reset all progress anytime if you want a fresh start.
-          </p>
+      <!-- Subject-Wise Study Hours Breakdown -->
+      <div class="card">
+        <div class="card-title">Hours by Subject</div>
+        <div id="subject-hours-breakdown"></div>
+      </div>
+
+      <!-- Session History -->
+      <div class="card">
+        <div class="card-title">
+          <span>Study Session History</span>
+          <select id="history-filter" onchange="renderTimeLog()" style="width:auto; padding:4px 8px; font-size:0.76rem;">
+            <option value="ALL">All Subjects</option>
+          </select>
         </div>
-        <button id="open-reset-modal-btn" type="button"
-          class="shrink-0 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm border border-rose-300 transition active:scale-95">
-          Reset All Progress
-        </button>
+        <div class="log-list" id="log-history-list"></div>
       </div>
-    </section>
-  </div>
+    </div>
 
-  <!-- ==================== CUSTOM CONFIRMATION MODAL (NO alert/confirm) ==================== -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum/40 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-2 border-pink-200 shadow-2xl animate-pop">
-      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-3">
-        🌸
+    <!-- TAB 3: FOCUS TIMER -->
+    <div id="tab-timer" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Study Focus Timer</span>
+          <span style="font-size:0.74rem; color:var(--text-muted);">Auto-logs to Study Time Log</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="timer-subject">Studying Subject</label>
+          <select id="timer-subject"></select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="timer-topic">Session Focus Note (Optional)</label>
+          <input type="text" id="timer-topic" placeholder="e.g., Spreadsheet Formulas Practice" />
+        </div>
+
+        <div class="timer-presets">
+          <button class="preset-btn active" onclick="setTimerMinutes(25, this)">25m</button>
+          <button class="preset-btn" onclick="setTimerMinutes(45, this)">45m</button>
+          <button class="preset-btn" onclick="setTimerMinutes(60, this)">60m</button>
+          <button class="preset-btn" onclick="setTimerMinutes(90, this)">90m</button>
+        </div>
+
+        <div class="timer-display" id="timer-display">25:00</div>
+
+        <div class="timer-controls">
+          <button class="primary-btn" id="timer-start-btn" onclick="toggleTimer()" style="margin-top:0;">Start Timer</button>
+          <button class="sec-btn" onclick="resetTimer()" style="margin-top:0;">Reset</button>
+        </div>
+        <button class="sec-btn" style="width:100%;" onclick="finishAndLogTimer()">Finish Early & Log Elapsed Minutes</button>
       </div>
-      <h3 class="text-lg font-extrabold text-plum">Reset All Progress?</h3>
-      <p class="text-sm text-plumsoft mt-1.5 leading-relaxed">
-        This will clear all checked chapters (Read, PYQ, Rev) and your daily study goals. This action cannot be undone.
-      </p>
-      <div class="mt-5 flex items-center gap-2.5">
-        <button id="cancel-reset-btn" type="button"
-          class="flex-1 py-2.5 px-4 rounded-xl bg-pink-50 hover:bg-pink-100 text-plum font-bold text-sm border border-pink-200 transition">
-          Cancel
-        </button>
-        <button id="confirm-reset-btn" type="button"
-          class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-sm shadow-md transition">
-          Yes, Reset
-        </button>
-      </div>
+    </div>
+
+    <!-- Backup Controls -->
+    <div class="backup-row">
+      <button class="small-outline" onclick="exportBackup()">Export Backup</button>
+      <button class="small-outline" onclick="document.getElementById('import-file').click()">Restore Backup</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
     </div>
   </div>
 
-  <!-- ==================== FLOATING TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-    <div id="toast-msg" class="px-4 py-2.5 rounded-2xl bg-plum text-white text-xs sm:text-sm font-semibold shadow-xl border border-pink-400/40 whitespace-nowrap">
-      Saved!
-    </div>
-  </div>
+  <div class="toast" id="toast">Saved!</div>
 
-  <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
-    /* =========================================================================
-       1. PRE-LOADED ISC 2027 CLASS XII SYLLABUS & EXAM TIMETABLE DATA
-       ========================================================================= */
-    const SUBJECTS = [
+    const SYLLABUS_DATA = [
       {
-        id: 'accountancy',
-        name: 'Accountancy',
-        shortName: 'Accounts',
-        code: '858',
-        examDate: 'Feb 26, 2027',
-        examDay: 'Fri, 2:00 PM',
-        theoryMarks: '80 Marks',
-        gradient: 'from-pink-600 to-rose-500',
-        softBg: 'bg-pink-50',
-        badgeText: 'text-pink-700',
-        borderCol: 'border-pink-200',
-        tip: 'Practice formats neatly (Schedule III, Realisation, Cash Flow AS-3) — step marking wins big!',
-        groups: [
-          {
-            title: 'Section A: Partnership Accounts (34 Marks)',
-            chapters: [
-              { id: 'acc-1a', title: '1A. Fundamentals of Partnership', desc: 'P&L Appropriation, Capital A/cs, Guarantee, Past Adjustments', tag: '11M w/ Goodwill', highWeight: true },
-              { id: 'acc-1b', title: '1B. Valuation of Goodwill', desc: 'Average Profit, Super Profit & Capitalisation Methods', tag: 'High Scoring' },
-              { id: 'acc-1ci', title: '1C-I. Admission of a Partner', desc: 'PSR, Goodwill AS-26, Revaluation, Reserves, Capital Adjustments', tag: '15M w/ Ret/Death', highWeight: true },
-              { id: 'acc-1cii', title: '1C-II. Retirement & Death of a Partner', desc: 'PSR, Goodwill, P&L Suspense, Retiring/Executor Loan A/c', tag: '15M Unit', highWeight: true },
-              { id: 'acc-1ciii', title: '1C-III. Dissolution of a Partnership Firm', desc: 'Sec 48, Realisation A/c, Partner\'s Loan, Cash/Bank A/c', tag: '8 Marks' }
-            ]
-          },
-          {
-            title: 'Section A: Joint Stock Company Accounts (26 Marks)',
-            chapters: [
-              { id: 'acc-2a', title: '2A. Issue of Shares', desc: 'Par/Premium, Pro-rata, Forfeiture & Reissue, Balance Sheet Disclosure', tag: '11 Marks', highWeight: true },
-              { id: 'acc-2b', title: '2B. Issue of Debentures', desc: 'Par/Premium/Discount, Collateral Security, Interest & TDS', tag: '8M w/ Redemp' },
-              { id: 'acc-2c', title: '2C. Redemption of Debentures', desc: 'DRR (10%), DRI (15%), Out of Profits / Capital', tag: '8M Unit' },
-              { id: 'acc-2d', title: '2D. Final Accounts of Companies', desc: 'Schedule III Part I Balance Sheet & Notes to Accounts', tag: '7 Marks' }
-            ]
-          },
-          {
-            title: 'Section B: Management Accounting (20 Marks)',
-            chapters: [
-              { id: 'acc-3', title: '3. Financial Statement Analysis', desc: 'Comparative & Common Size Balance Sheet and P&L', tag: '4 Marks • Easy' },
-              { id: 'acc-4', title: '4. Cash Flow Statement', desc: 'AS-3 (Revised), Indirect Method — Operating, Investing & Financing', tag: '8 Marks', highWeight: true },
-              { id: 'acc-5', title: '5. Ratio Analysis', desc: 'Liquidity, Solvency, Activity & Profitability Ratios', tag: '8 Marks', highWeight: true }
-            ]
-          }
+        id: "acc",
+        name: "Accountancy (Computerised)",
+        tag: "Code 858 • Section A + Section C (Computerised Accounting)",
+        chapters: [
+          { id: "acc_1", title: "1. Fundamentals of Partnership", sub: "Sec A • Deed, P&L Appropriation, Capital Accounts, Past Adjustments, Guarantee" },
+          { id: "acc_2", title: "2. Goodwill: Concept & Valuation", sub: "Sec A • Average Profit, Super Profit & Capitalisation Methods" },
+          { id: "acc_3", title: "3. Admission of a Partner", sub: "Sec A • New & Sacrificing Ratio, Revaluation, Reserves & Capital Adjustment" },
+          { id: "acc_4", title: "4. Retirement & Death of a Partner", sub: "Sec A • Gaining Ratio, Goodwill, Revaluation & Executor's Loan A/c" },
+          { id: "acc_5", title: "5. Dissolution of Partnership Firm", sub: "Sec A • Realisation A/c, Partners' Loan & Capital A/cs, Settlement" },
+          { id: "acc_6", title: "6. Issue of Shares", sub: "Sec A • Par, Premium, Pro-rata, Calls-in-Arrears/Advance, Forfeiture & Re-issue" },
+          { id: "acc_7", title: "7. Issue of Debentures", sub: "Sec A • Other than Cash, Collateral Security, Redemption Terms & Interest" },
+          { id: "acc_8", title: "8. Redemption of Debentures", sub: "Sec A • DRR, DRI, Lump-Sum & Draw of Lots Methods" },
+          { id: "acc_9", title: "9. Financial Statements of Companies", sub: "Sec A • Schedule III Balance Sheet & Statement of Profit & Loss" },
+          { id: "acc_10", title: "10. Accounting Application of Electronic Spreadsheets", sub: "Sec C (Computerised) • Cell Referencing ($), SUM/IF/COUNTIF/PMT/Date Formulas, Error Codes & Charts" },
+          { id: "acc_11", title: "11. Database Management System (DBMS) & SQL", sub: "Sec C (Computerised) • Keys, DDL/DML, SELECT, WHERE, IS NULL, UPDATE, DELETE vs DROP, Views & Joins" },
+          { id: "acc_12", title: "12. Computerised Accounting System & Software", sub: "Sec C (Computerised) • Manual vs Computerised, Ledger Groups, Vouchers, Security & Audit Trail" }
         ]
       },
       {
-        id: 'commerce',
-        name: 'Commerce',
-        shortName: 'Commerce',
-        code: '857',
-        examDate: 'Mar 29, 2027',
-        examDay: 'Mon, 2:00 PM',
-        theoryMarks: '80 Marks',
-        gradient: 'from-rose-400 to-pink-500',
-        softBg: 'bg-rose-50',
-        badgeText: 'text-rose-700',
-        borderCol: 'border-rose-200',
-        tip: 'Unit 3 (Management) carries 33 Marks — master Fayol\'s 14 & Taylor\'s 5 principles thoroughly!',
-        groups: [
-          {
-            title: 'Unit 1: Business Environment (7 Marks)',
-            chapters: [
-              { id: 'com-1', title: 'Unit 1: Business Environment', desc: 'Concept, Micro & Macro Dimensions, Environmental Scanning, SWOT Analysis', tag: '7 Marks' }
-            ]
-          },
-          {
-            title: 'Unit 2: Financing (20 Marks)',
-            chapters: [
-              { id: 'com-2a', title: 'Unit 2A: Capital & Financial Planning', desc: 'Fixed vs Working Capital, Capital Structure Factors', tag: '20M Unit', highWeight: true },
-              { id: 'com-2b', title: 'Unit 2B: Sources of Finance for Joint Stock Company', desc: 'Equity/Pref Shares, Debentures, Loans, Short-term Funds', tag: '20M Unit', highWeight: true },
-              { id: 'com-2c', title: 'Unit 2C: Banking – Latest Trends', desc: 'RTGS, NEFT, IMPS, UPI, e-Banking, Debit vs Credit Cards', tag: '20M Unit' }
-            ]
-          },
-          {
-            title: 'Unit 3: Management (33 Marks — Highest Weightage!)',
-            chapters: [
-              { id: 'com-3a', title: 'Unit 3A: Management – Meaning, Nature, Levels & Principles', desc: 'Taylor\'s 5 Scientific & Fayol\'s 14 Principles of Management', tag: '33M • Must Master', highWeight: true },
-              { id: 'com-3b', title: 'Unit 3B: Planning & Organising', desc: 'Steps, Types of Plans, Functional/Divisional Structure, Delegation vs Decentralisation', tag: '33M Unit', highWeight: true },
-              { id: 'com-3c', title: 'Unit 3C: Staffing', desc: 'Recruitment, Selection Procedure, Training & Development', tag: '33M Unit' },
-              { id: 'com-3d', title: 'Unit 3D: Directing', desc: 'Supervision, Maslow\'s Motivation, Leadership Styles, Communication', tag: '33M Unit', highWeight: true },
-              { id: 'com-3e', title: 'Unit 3E: Controlling & Coordination', desc: 'Steps, Management by Exception (MBE), Essence of Management', tag: '33M Unit' }
-            ]
-          },
-          {
-            title: 'Unit 4: Marketing (20 Marks)',
-            chapters: [
-              { id: 'com-4a', title: 'Unit 4A: Marketing Concept, Functions & Marketing Mix', desc: 'Traditional vs Modern, 4Ps: Product, Price, Place, Promotion', tag: '20M Unit', highWeight: true },
-              { id: 'com-4b', title: 'Unit 4B: Consumer Protection', desc: 'CPA 2019 Rights/Jurisdiction & CPA 2023 Misleading Advertisements', tag: '20M Unit' }
-            ]
-          }
+        id: "com",
+        name: "Commerce",
+        tag: "Code 857 • ISC Class XII",
+        chapters: [
+          { id: "com_1", title: "1. Business Environment", sub: "Micro & Macro Dimensions (PESTEL) & SWOT Analysis" },
+          { id: "com_2", title: "2. Capital — Fixed & Working", sub: "Meaning, Types & Factors Affecting Capital Requirements" },
+          { id: "com_3", title: "3. Sources of Finance for Joint Stock Company", sub: "Shares, Debentures, Loans, Retained Earnings, Public Deposits & Factoring" },
+          { id: "com_4", title: "4. Banking — Latest Trends", sub: "RTGS, NEFT, IMPS, UPI, E-Wallets, Core Banking & Cards" },
+          { id: "com_5", title: "5. Management: Meaning, Nature & Importance", sub: "Objectives, Levels, Science/Art/Profession & Coordination" },
+          { id: "com_6", title: "6. Principles of Management", sub: "Henri Fayol's 14 Principles & F.W. Taylor's Scientific Management" },
+          { id: "com_7", title: "7. Planning & Organising", sub: "Planning Steps/Types, Formal vs Informal, Delegation & Decentralisation" },
+          { id: "com_8", title: "8. Staffing, Directing & Controlling", sub: "Recruitment, Selection, Training, Maslow's Hierarchy, Leadership & Control Process" },
+          { id: "com_9", title: "9. Marketing — Concept & Functions", sub: "Marketing vs Selling, 4 Ps of Marketing Mix (Product, Price, Place, Promotion)" },
+          { id: "com_10", title: "10. Consumer Protection", sub: "Consumer Protection Act 2019, Rights, Responsibilities & 3-Tier Redressal" }
         ]
       },
       {
-        id: 'bst',
-        name: 'Business Studies',
-        shortName: 'BST',
-        code: '859',
-        examDate: 'Mar 11, 2027',
-        examDay: 'Thu, 2:00 PM',
-        theoryMarks: '80 Marks',
-        gradient: 'from-fuchsia-500 to-purple-500',
-        softBg: 'bg-fuchsia-50',
-        badgeText: 'text-fuchsia-700',
-        borderCol: 'border-fuchsia-200',
-        tip: 'Write crisp point-wise answers with clear headings and underline key terms for top marks.',
-        groups: [
-          {
-            title: 'Unit 1: Human Resource Management',
-            chapters: [
-              { id: 'bst-1a', title: 'Unit 1A: HRM Intro & Job/Manpower Planning', desc: 'Job Analysis, Description, Specification, Enrichment vs Enlargement', tag: 'Core Unit', highWeight: true },
-              { id: 'bst-1b', title: 'Unit 1B: Staff Recruitment & Selection', desc: 'Internal/External Sources, e-Recruitment, Selection Procedure Steps', tag: 'High Weight', highWeight: true },
-              { id: 'bst-1c', title: 'Unit 1C: Staff Training, Morale & Motivation', desc: 'On/Off-the-job Training, Morale Matrix, Maslow & Herzberg Theories', tag: 'High Weight', highWeight: true },
-              { id: 'bst-1d', title: 'Unit 1D: Staff Remuneration & Leadership', desc: 'Time/Piece Rate, Pay Slip/Payroll, Leaves, Leadership Styles, Blake-Mouton', tag: 'Important' },
-              { id: 'bst-1e', title: 'Unit 1E: Appraisal, Promotion, Transfer, Separation & HR Trends', desc: '360° Appraisal, Layoff/Retrenchment, WFH, Virtual & Self-Managing Teams', tag: 'Important' }
-            ]
-          },
-          {
-            title: 'Unit 2: Business Communication & Correspondence',
-            chapters: [
-              { id: 'bst-2a', title: 'Unit 2A: Business Communication', desc: 'Process, Methods, Types, Barriers & Overcoming Barriers', tag: 'Scoring' },
-              { id: 'bst-2b', title: 'Unit 2B: Business Correspondence & Reports', desc: 'All Business Letters + Biodata, Report Types, Email & Video Conferencing', tag: 'Format Focus', highWeight: true }
-            ]
-          },
-          {
-            title: 'Units 3, 4 & 5: Finance, Globalisation & Regulators',
-            chapters: [
-              { id: 'bst-3', title: 'Unit 3: Business Size and Finance', desc: 'Entities (Sole/Partnership/Pvt/Pub); GDR, Angel, VC, Crowdfunding, P2P, Factoring', tag: 'Core' },
-              { id: 'bst-4', title: 'Unit 4: Globalisation & Recent Trends', desc: 'Globalisation, e-Business, BPO/KPO/LPO, B2C/B2B/C2C/B2G/G2B', tag: 'Easy Scoring' },
-              { id: 'bst-5', title: 'Unit 5: Business Regulators & Intermediaries', desc: 'Roles of RBI, SEBI, IRDA, FSSAI & BIS (ISI Mark)', tag: 'Quick Revision' }
-            ]
-          }
+        id: "bst",
+        name: "Business Studies",
+        tag: "Code 859 • ISC Class XII",
+        chapters: [
+          { id: "bst_1", title: "1. Introduction to Human Resource Management", sub: "Meaning, Evolution, Importance & Functions of HRM" },
+          { id: "bst_2", title: "2. Job & Manpower Planning", sub: "Job Analysis, Job Description, Job Specification & Manpower Estimation" },
+          { id: "bst_3", title: "3. Staff Recruitment", sub: "Internal & External Sources of Recruitment, E-Recruitment" },
+          { id: "bst_4", title: "4. Staff Selection", sub: "Selection Steps, Tests, Interviews, Placement & Induction" },
+          { id: "bst_5", title: "5. Staff Training", sub: "Importance, On-the-Job & Off-the-Job Training Methods" },
+          { id: "bst_6", title: "6. Staff Morale", sub: "Meaning, Factors Influencing Morale & Morale Boosters" },
+          { id: "bst_7", title: "7. Staff Motivation", sub: "Maslow's Need Hierarchy & Herzberg's Two-Factor Theory" },
+          { id: "bst_8", title: "8. Staff Remuneration", sub: "Time vs Piece Rate, Pay Slip vs Payroll, Gratuity, PF & Perquisites" },
+          { id: "bst_9", title: "9. Staff Leadership", sub: "Autocratic, Democratic & Laissez-Faire Styles, Qualities of a Leader" },
+          { id: "bst_10", title: "10. Appraisal, Promotion, Transfer & Separation", sub: "Performance Appraisal Methods, Promotion Basis, Transfer & Separation Types" },
+          { id: "bst_11", title: "11. Emerging Trends in HR", sub: "Work from Home, Flexitime, Outsourcing, Gig Economy & HR Analytics" },
+          { id: "bst_12", title: "12. Business Communication & Correspondence", sub: "Channels, Barriers, Business Letters, Reports & Office Memos" }
         ]
       },
       {
-        id: 'psychology',
-        name: 'Psychology',
-        shortName: 'Psychology',
-        code: '855',
-        examDate: 'Mar 31, 2027',
-        examDay: 'Wed, 2:00 PM',
-        theoryMarks: '70 Marks',
-        gradient: 'from-pink-500 to-fuchsia-600',
-        softBg: 'bg-pink-50',
-        badgeText: 'text-fuchsia-700',
-        borderCol: 'border-fuchsia-200',
-        alert: '⚠️ Only 1 gap day after Commerce (Mar 29 → Mar 31)! Finish & revise Psychology BEFORE Commerce.',
-        tip: 'Memorize theorist names, exact stage names, and real-life examples for case-based questions.',
-        groups: [
-          {
-            title: 'Class XII Psychology Units (70 Marks Theory)',
-            chapters: [
-              { id: 'psy-1', title: 'Unit 1: Intelligence & Ability', desc: 'Spearman, Thurstone, Cattell, Guilford, Sternberg, Gardner; IQ, WAIS-III, Raven\'s, EQ, GATB', tag: 'High Weight', highWeight: true },
-              { id: 'psy-2', title: 'Unit 2: Personality', desc: 'Sheldon, Hippocrates, Type A/B, Freud, Erikson 8 Stages, Horney, Rogers, Maslow, Big 5, Bandura; MMPI-2, Rorschach, TAT', tag: 'Major Unit', highWeight: true },
-              { id: 'psy-3', title: 'Unit 3: Lifespan Development', desc: 'Bronfenbrenner, Infancy/Ainsworth, Piaget Stages, Kohlberg Moral Dev, Marcia Identity, Adolescence Concerns', tag: 'Major Unit', highWeight: true },
-              { id: 'psy-4', title: 'Unit 4: Stress & Stress Management', desc: 'GAS, Cognitive Appraisal, Causes, Health Effects, Defence Mechanisms, Relaxation & Yoga', tag: 'Scoring' },
-              { id: 'psy-5', title: 'Unit 5: Psychological Disorders & Psychotherapy', desc: 'DSM-IV 5 Axes, Anxiety/Mood/Personality/Childhood Disorders, Schizophrenia; Psychotherapies & Ellis ABCDE', tag: 'Major Unit', highWeight: true },
-              { id: 'psy-6', title: 'Unit 6: Social Thought & Social Behaviour', desc: 'Kelley\'s Attribution & Biases, Groups/Loafing/Polarisation, Asch Conformity, Milgram Obedience', tag: 'Important' },
-              { id: 'psy-7', title: 'Unit 7: Attitudes', desc: 'ABC Components, Formation, Persuasion, Cognitive Dissonance, Prejudice & Resistance', tag: 'Scoring' },
-              { id: 'psy-8', title: 'Unit 8: Psychology, Environment & Social Concerns', desc: 'Counselling Skills, Noise/Pollution/Crowding/PTSD, Pro-environmental Behaviour, Poverty', tag: 'Easy Scoring' }
-            ]
-          }
+        id: "psy",
+        name: "Psychology",
+        tag: "Code 855 • ISC Class XII",
+        chapters: [
+          { id: "psy_1", title: "1. Intelligence & Ability", sub: "Spearman, Thurstone, Gardner, Sternberg, IQ Tests, EQ & Creativity" },
+          { id: "psy_2", title: "2. Personality", sub: "Freud, Jung, Erikson, Allport, Cattell, Big Five, Rogers & Assessment Tools" },
+          { id: "psy_3", title: "3. Lifespan Development", sub: "Infancy, Childhood, Adolescence (Identity & Delinquency), Adulthood & Old Age" },
+          { id: "psy_4", title: "4. Stress & Stress Management", sub: "GAS Model (Selye), Cognitive Appraisal (Lazarus), Health Impact & Coping" },
+          { id: "psy_5", title: "5. Psychological Disorders & Psychotherapy", sub: "Anxiety, Mood, Schizophrenia, Neurodevelopmental; CBT, Psychoanalysis & Humanistic" },
+          { id: "psy_6", title: "6. Social Thought & Social Behaviour", sub: "Attitudes (A-B-C Model, Dissonance), Attribution, Prejudice, Conformity & Obedience" },
+          { id: "psy_7", title: "7. Applications of Psychology", sub: "Counselling, Environmental, Organisational & Sports Psychology" }
         ]
       },
       {
-        id: 'eng1',
-        name: 'English Paper 1 (Language)',
-        shortName: 'English 1',
-        code: '801',
-        examDate: 'Feb 10, 2027',
-        examDay: 'Wed, 2:00 PM',
-        theoryMarks: '80 Marks',
-        gradient: 'from-rose-300 to-pink-500',
-        softBg: 'bg-rose-50',
-        badgeText: 'text-rose-700',
-        borderCol: 'border-rose-200',
-        tip: 'First Board Exam! Practice strict CISCE Proposal format and Grid Summary word limits (no abbreviations).',
-        groups: [
-          {
-            title: 'Paper I: Theory Components (80 Marks)',
-            chapters: [
-              { id: 'e1-q1', title: 'Q1. Composition (400–450 words)', desc: 'Narrative, Descriptive, Reflective, Argumentative, Expository & Original Short Story', tag: '20 Marks', highWeight: true },
-              { id: 'e1-q2a', title: 'Q2(a). Directed Writing (250–300 words)', desc: 'Feature Article, Book Review, Blog, Newspaper Report, Statement of Purpose (SOP)', tag: '15 Marks', highWeight: true },
-              { id: 'e1-q2b', title: 'Q2(b). Proposal Writing', desc: 'Strict CISCE Format: Heading, Introduction, Objectives, List of Measures, Concluding Statement', tag: '10 Marks • Format', highWeight: true },
-              { id: 'e1-q3', title: 'Q3. Functional Grammar', desc: 'Transformation of Sentences, Phrasal Verbs, Tenses & Verbs', tag: '15 Marks' },
-              { id: 'e1-q4', title: 'Q4. Comprehension & Grid Summary', desc: '~700-word unseen passage, Vocabulary, Inference & Grid Summary (strict word limit)', tag: '20 Marks', highWeight: true }
-            ]
-          }
+        id: "eng",
+        name: "English (Lang & Lit)",
+        tag: "Code 801 • ISC Class XII",
+        chapters: [
+          { id: "eng_1", title: "1. Language: Composition & Directed Writing", sub: "Essays, Article, Report, Speech, Book Review & Proposal Writing" },
+          { id: "eng_2", title: "2. Language: Comprehension & Grammar", sub: "Unseen Passage, Précis Writing, Sentence Transformation & Prepositions" },
+          { id: "eng_3", title: "3. Drama: Macbeth (Acts III, IV & V)", sub: "Themes, Character Arcs, Soliloquies & Reference to Context" },
+          { id: "eng_4", title: "4. Prose (Prism): 5 Prescribed Short Stories", sub: "Atithi, The Cookie Lady, There Will Come Soft Rains, Indigo, The Medicine Bag" },
+          { id: "eng_5", title: "5. Poetry (Rhapsody): 5 Prescribed Poems", sub: "Telephone Conversation, Tithonus, Beethoven, Small Towns & the River, Death be not Proud" }
         ]
       },
       {
-        id: 'eng2',
-        name: 'English Paper 2 (Literature)',
-        shortName: 'English 2',
-        code: '801',
-        examDate: 'Feb 15, 2027',
-        examDay: 'Mon, 2:00 PM',
-        theoryMarks: '80 Marks',
-        gradient: 'from-pink-600 to-fuchsia-500',
-        softBg: 'bg-pink-50',
-        badgeText: 'text-pink-700',
-        borderCol: 'border-pink-200',
-        tip: 'Learn short key quotes from Macbeth, Prism stories & Rhapsody poems to elevate your long answers!',
-        groups: [
-          {
-            title: 'Drama: Macbeth – William Shakespeare (Acts III, IV & V)',
-            chapters: [
-              { id: 'e2-m3', title: 'Macbeth – Act III', desc: 'Banquo\'s murder, Banquet scene & Ghost of Banquo', tag: 'Drama Core', highWeight: true },
-              { id: 'e2-m4', title: 'Macbeth – Act IV', desc: 'Three Apparitions, Macduff\'s family, Malcolm testing Macduff', tag: 'Drama Core', highWeight: true },
-              { id: 'e2-m5', title: 'Macbeth – Act V', desc: 'Sleepwalking scene, Birnam Wood, Fall of Macbeth', tag: 'Drama Core', highWeight: true }
-            ]
-          },
-          {
-            title: 'Prism: A Collection of ISC Short Stories',
-            chapters: [
-              { id: 'e2-s1', title: 'Story 1: Atithi / Guest', desc: 'Rabindranath Tagore', tag: 'Prism' },
-              { id: 'e2-s2', title: 'Story 2: The Cookie Lady', desc: 'Philip K. Dick', tag: 'Prism' },
-              { id: 'e2-s3', title: 'Story 3: There Will Come Soft Rains', desc: 'Ray Bradbury', tag: 'Prism' },
-              { id: 'e2-s4', title: 'Story 4: Indigo', desc: 'Satyajit Ray', tag: 'Prism' },
-              { id: 'e2-s5', title: 'Story 5: The Medicine Bag', desc: 'Virginia Driving Hawk Sneve', tag: 'Prism' }
-            ]
-          },
-          {
-            title: 'Rhapsody: A Collection of ISC Poems',
-            chapters: [
-              { id: 'e2-p1', title: 'Poem 1: Telephone Conversation', desc: 'Wole Soyinka', tag: 'Rhapsody' },
-              { id: 'e2-p2', title: 'Poem 2: Tithonus', desc: 'Alfred, Lord Tennyson', tag: 'Rhapsody' },
-              { id: 'e2-p3', title: 'Poem 3: Beethoven', desc: 'Shane Koyczan', tag: 'Rhapsody' },
-              { id: 'e2-p4', title: 'Poem 4: Small Towns and the River', desc: 'Mamang Dai', tag: 'Rhapsody' },
-              { id: 'e2-p5', title: 'Poem 5: Death be not Proud', desc: 'John Donne', tag: 'Rhapsody' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'bengali',
-        name: 'Bengali',
-        shortName: 'Bengali',
-        code: '803',
-        examDate: 'Feb 22, 2027',
-        examDay: 'Mon, 2:00 PM',
-        theoryMarks: '80 Marks',
-        gradient: 'from-rose-500 to-pink-400',
-        softBg: 'bg-rose-50',
-        badgeText: 'text-rose-700',
-        borderCol: 'border-rose-200',
-        alert: '✨ Reduced ISC 2027 Syllabus — Questions may repeat from previous years, so prepare every chapter thoroughly!',
-        tip: 'In Section B, offer any 3 books total. Practice neat Bengali spelling and PYQ character sketches.',
-        groups: [
-          {
-            title: 'Section A: Language (40 Marks)',
-            chapters: [
-              { id: 'ben-l1', title: 'Composition Writing (রচনা)', desc: '~400 words essay on social, reflective, or descriptive topics', tag: 'Section A', highWeight: true },
-              { id: 'ben-l2', title: 'Comprehension (বোধপরীক্ষণ)', desc: '~300 words unseen passage & Q&A', tag: 'Section A' },
-              { id: 'ben-l3', title: 'Grammar (ব্যাকরণ)', desc: 'Sentence Correction (অশুদ্ধি সংশোধন), Words & Idioms (বাগধারা)', tag: 'Scoring' }
-            ]
-          },
-          {
-            title: 'Section B: Probondho O Godyo Sonkolon (5 Stories/Essays)',
-            chapters: [
-              { id: 'ben-g1', title: '1. Birjoshulka (বীর্যশুল্কা)', desc: 'Sharadindu Bandyopadhyay', tag: 'Godyo' },
-              { id: 'ben-g2', title: '2. Aadab (আদাব)', desc: 'Samaresh Basu', tag: 'Godyo' },
-              { id: 'ben-g3', title: '3. Lachmoner Ma (লছমনের মা)', desc: 'Mahasweta Devi', tag: 'Godyo' },
-              { id: 'ben-g4', title: '4. Ekti Tulsi Gachher Kahini (একটি তুলসী গাছের কাহিনী)', desc: 'Syed Waliullah', tag: 'Godyo' },
-              { id: 'ben-g5', title: '5. Na Paharar Porikkha (না পাহারার পরীক্ষা)', desc: 'Shankha Ghosh', tag: 'Godyo' }
-            ]
-          },
-          {
-            title: 'Section B: Kobita Sonkolon (5 Poems)',
-            chapters: [
-              { id: 'ben-k1', title: '1. Baborer Prarthona (বাবরের প্রার্থনা)', desc: 'Shankha Ghosh', tag: 'Kobita' },
-              { id: 'ben-k2', title: '2. Jodi Nirbasan Dao (যদি নির্বাসন দাও)', desc: 'Sunil Gangopadhyay', tag: 'Kobita' },
-              { id: 'ben-k3', title: '3. Rasta Karor Ekar Noy (রাস্তা কারোর একার নয়)', desc: 'Birendra Chattopadhyay', tag: 'Kobita' },
-              { id: 'ben-k4', title: '4. Swadhinata Tumi (স্বাধীনতা তুমি)', desc: 'Shamsur Rahman', tag: 'Kobita' },
-              { id: 'ben-k5', title: '5. Noon (নুন)', desc: 'Joy Goswami', tag: 'Kobita' }
-            ]
-          },
-          {
-            title: 'Section B: Novel & Drama (Offer any 3 books total)',
-            chapters: [
-              { id: 'ben-n1', title: 'Novel: Koni (কোনি) – Chapters 9 to 14', desc: 'Moti Nandi (Reduced Syllabus Scope)', tag: 'Novel', highWeight: true },
-              { id: 'ben-d1', title: 'Drama: Mukut (মুকুট) – Act 3 (Third Act)', desc: 'Rabindranath Tagore (Reduced Syllabus Scope)', tag: 'Drama', highWeight: true }
-            ]
-          }
+        id: "ben",
+        name: "Bengali (বাংলা)",
+        tag: "Code 803 • 2027 Reduced Syllabus",
+        chapters: [
+          { id: "ben_1", title: "১. ভাষা ও ব্যাকরণ (Language & Grammar)", sub: "প্রবন্ধ রচনা, বোধ পরীক্ষণ, বাক্য পরিবর্তন, বাগধারা ও অশুদ্ধি সংশোধন" },
+          { id: "ben_2", title: "২. গদ্য সংকলন (৫টি গল্প)", sub: "বীর্যশুল্কা, আদাব, লামা, একটি তুলসী গাছের কাহিনী, না পাহারার পরীক্ষা" },
+          { id: "ben_3", title: "৩. কবিতা সংকলন (৫টি কবিতা)", sub: "বাবরের প্রার্থনা, যদি নির্বাসন দাও, রাস্তা কারো একার নয়, স্বাধীনতা তুমি, নুন" },
+          { id: "ben_4", title: "৪. উপন্যাস: কোনি (Koni)", sub: "মতি নন্দী • Chapters 9 to 14 (অধ্যায় ৯ – ১৪)" },
+          { id: "ben_5", title: "৫. নাটক: মুকুট (Mukut)", sub: "রবীন্দ্রনাথ ঠাকুর • Act 3 (তৃতীয় অঙ্ক)" }
         ]
       }
     ];
 
-    const TIMETABLE = [
-      { date: 'Feb 10, 2027', day: 'Wed • 2:00 PM', subjectId: 'eng1', subject: 'English Paper 1 (Language)', gap: 'First Board Exam 🌸', alert: false },
-      { date: 'Feb 15, 2027', day: 'Mon • 2:00 PM', subjectId: 'eng2', subject: 'English Paper 2 (Literature)', gap: '4 gap days', alert: false },
-      { date: 'Feb 22, 2027', day: 'Mon • 2:00 PM', subjectId: 'bengali', subject: 'Bengali', gap: '6 gap days', alert: false },
-      { date: 'Feb 26, 2027', day: 'Fri • 2:00 PM', subjectId: 'accountancy', subject: 'Accountancy', gap: '3 gap days', alert: false },
-      { date: 'Mar 11, 2027', day: 'Thu • 2:00 PM', subjectId: 'bst', subject: 'Business Studies', gap: '12 gap days', alert: false },
-      { date: 'Mar 29, 2027', day: 'Mon • 2:00 PM', subjectId: 'commerce', subject: 'Commerce', gap: '17 gap days (Revise Psychology here too!)', alert: false },
-      { date: 'Mar 31, 2027', day: 'Wed • 2:00 PM', subjectId: 'psychology', subject: 'Psychology', gap: 'Only 1 gap day! Revise Psychology before Commerce!', alert: true }
-    ];
+    const STORAGE_KEY_PROGRESS = "ishita_isc2027_progress_v2";
+    const STORAGE_KEY_LOGS = "ishita_isc2027_studylogs_v2";
+    const STORAGE_KEY_GOAL = "ishita_isc2027_dailygoal_v2";
 
-    const QUOTES = [
-      '"Small daily progress adds up to extraordinary board results."',
-      '"One chapter mastered today is one less worry in February."',
-      '"Consistency beats cramming every single time. You\'ve got this!"',
-      '"Believe in your preparation — your hard work is already paying off."',
-      '"Focus on progress, not perfection. Check off one more step today!"',
-      '"Future you will be so proud of the effort you put in right now."'
-    ];
+    let progressState = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || "{}");
+    let studyLogs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || "[]");
+    let dailyGoalMins = parseInt(localStorage.getItem(STORAGE_KEY_GOAL) || "300", 10);
+    let selectedSubjectFilter = "ALL";
 
-    /* =========================================================================
-       2. STATE & LOCALSTORAGE MANAGEMENT
-       ========================================================================= */
-    const STORAGE_KEY_PROGRESS = 'isc2027_pink_tracker_progress_v1';
-    const STORAGE_KEY_GOALS = 'isc2027_pink_tracker_goals_v1';
+    // Timer state
+    let timerTotalSeconds = 25 * 60;
+    let timerRemainingSeconds = 25 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
 
-    let progress = {}; // { chapterId: { read: bool, pyq: bool, rev: bool } }
-    let goals = [];    // [ { id, text, done } ]
-    let activeView = 'overview';
-    let activeSubjectId = 'accountancy';
-    let activeFilter = 'all';
-    let searchQuery = '';
-    let quoteIdx = 0;
-
-    function loadState() {
-      try {
-        const savedProg = localStorage.getItem(STORAGE_KEY_PROGRESS);
-        if (savedProg) progress = JSON.parse(savedProg);
-        const savedGoals = localStorage.getItem(STORAGE_KEY_GOALS);
-        if (savedGoals) goals = JSON.parse(savedGoals);
-      } catch (err) {
-        console.error('Error loading localStorage state:', err);
-        progress = {};
-        goals = [];
-      }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2300);
     }
 
-    function saveProgress() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progress));
-      } catch (err) {
-        console.error('Error saving progress:', err);
-      }
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    function saveGoals() {
-      try {
-        localStorage.setItem(STORAGE_KEY_GOALS, JSON.stringify(goals));
-      } catch (err) {
-        console.error('Error saving goals:', err);
-      }
+    function formatMinutes(totalMins) {
+      const h = Math.floor(totalMins / 60);
+      const m = Math.round(totalMins % 60);
+      return `${h}h ${m}m`;
     }
 
-    function getChapterState(chId) {
-      return progress[chId] || { read: false, pyq: false, rev: false };
-    }
-
-    function isChapterMastered(chId) {
-      const s = getChapterState(chId);
-      return Boolean(s.read && s.pyq && s.rev);
-    }
-
-    function getSubjectStats(subject) {
-      let totalChapters = 0;
-      let masteredChapters = 0;
-      let totalSteps = 0;
-      let completedSteps = 0;
-
-      subject.groups.forEach(group => {
-        group.chapters.forEach(ch => {
-          totalChapters++;
-          totalSteps += 3;
-          const st = getChapterState(ch.id);
-          const count = (st.read ? 1 : 0) + (st.pyq ? 1 : 0) + (st.rev ? 1 : 0);
-          completedSteps += count;
-          if (count === 3) masteredChapters++;
-        });
-      });
-
-      const percent = totalSteps === 0 ? 0 : Math.round((completedSteps / totalSteps) * 100);
-      return { totalChapters, masteredChapters, totalSteps, completedSteps, percent };
-    }
-
-    function getOverallStats() {
-      let totalChapters = 0;
-      let masteredChapters = 0;
-      let totalSteps = 0;
-      let completedSteps = 0;
-
-      SUBJECTS.forEach(subj => {
-        const st = getSubjectStats(subj);
-        totalChapters += st.totalChapters;
-        masteredChapters += st.masteredChapters;
-        totalSteps += st.totalSteps;
-        completedSteps += st.completedSteps;
-      });
-
-      const percent = totalSteps === 0 ? 0 : Math.round((completedSteps / totalSteps) * 100);
-      return { totalChapters, masteredChapters, percent };
-    }
-
-    /* =========================================================================
-       3. TOAST HELPER
-       ========================================================================= */
-    let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-msg');
-      msgEl.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
-    }
-
-    /* =========================================================================
-       4. LIVE COUNTDOWN TO FEB 10, 2027, 2:00 PM IST
-       ========================================================================= */
-    const EXAM_START_ISO = '2027-02-10T14:00:00+05:30';
+    // Countdown Timer to Feb 10, 2027 09:00 AM IST
     function updateCountdown() {
-      const target = new Date(EXAM_START_ISO).getTime();
+      const target = new Date("2027-02-10T09:00:00+05:30").getTime();
       const now = Date.now();
       const diff = Math.max(0, target - now);
 
@@ -828,599 +994,403 @@
       const mins = Math.floor((diff / (1000 * 60)) % 60);
       const secs = Math.floor((diff / 1000) % 60);
 
-      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      document.getElementById("cd-days").textContent = days;
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
     }
 
-    /* =========================================================================
-       5. RENDER FUNCTIONS
-       ========================================================================= */
-    function renderOverallHeader() {
-      const stats = getOverallStats();
-      document.getElementById('overall-percent-text').textContent = `${stats.percent}%`;
-      document.getElementById('overall-progress-bar').style.width = `${stats.percent}%`;
-      document.getElementById('overall-mastered-badge').textContent = `${stats.masteredChapters} / ${stats.totalChapters} Mastered`;
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      if (tabName === "timelog") renderTimeLog();
     }
 
-    function renderNavigation() {
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        const isActive = btn.dataset.view === activeView;
-        if (isActive) {
-          btn.className = 'nav-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-pink-600 to-rose-500 text-white shadow-sm';
-        } else {
-          btn.className = 'nav-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-plumsoft hover:bg-pink-50';
-        }
-      });
-
-      document.querySelectorAll('.view-section').forEach(sec => {
-        sec.classList.toggle('hidden', sec.id !== `view-${activeView}`);
-      });
+    function toggleStep(chId, stepIdx) {
+      if (!progressState[chId]) progressState[chId] = [false, false, false];
+      progressState[chId][stepIdx] = !progressState[chId][stepIdx];
+      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressState));
+      renderSyllabus();
+      updateHeroStats();
     }
 
-    function renderOverviewGrid() {
-      const container = document.getElementById('overview-grid');
-      container.innerHTML = SUBJECTS.map(subj => {
-        const st = getSubjectStats(subj);
-        const statusText = st.percent === 100
-          ? 'Ready to Ace! 🎉'
-          : st.percent >= 50
-            ? 'Great Momentum ✨'
-            : st.percent > 0
-              ? 'In Progress 🌸'
-              : 'Not Started';
-
-        return `
-          <button type="button" onclick="openSubject('${subj.id}')"
-            class="glass-card rounded-3xl p-4 sm:p-5 text-left hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 flex flex-col justify-between group w-full">
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold text-white bg-gradient-to-r ${subj.gradient} shadow-sm">
-                  ${subj.shortName} • ${subj.code}
-                </span>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${subj.softBg} ${subj.badgeText} border ${subj.borderCol}">
-                  ${subj.examDate}
-                </span>
-              </div>
-
-              <h3 class="text-base sm:text-lg font-extrabold text-plum group-hover:text-pink-700 transition">
-                ${subj.name}
-              </h3>
-              <p class="text-xs text-plumsoft mt-0.5 font-medium">
-                ${subj.theoryMarks} Theory • ${st.masteredChapters}/${st.totalChapters} Chapters Mastered
-              </p>
-
-              ${subj.alert ? `
-                <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-700 leading-snug">
-                  ${subj.alert}
-                </div>
-              ` : ''}
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-pink-100">
-              <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                <span class="text-plumsoft">${statusText}</span>
-                <span class="text-pink-700">${st.percent}%</span>
-              </div>
-              <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
-                <div class="h-full rounded-full bg-gradient-to-r ${subj.gradient} transition-all duration-500" style="width: ${st.percent}%;"></div>
-              </div>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function renderSubjectTabs() {
-      const container = document.getElementById('subject-tabs');
-      container.innerHTML = SUBJECTS.map(subj => {
-        const isActive = subj.id === activeSubjectId;
-        const st = getSubjectStats(subj);
-        return `
-          <button type="button" onclick="selectSubject('${subj.id}')"
-            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
-              isActive
-                ? `bg-gradient-to-r ${subj.gradient} text-white shadow-md`
-                : 'bg-pink-50/70 text-plumsoft hover:bg-pink-100 border border-pink-200/70'
-            }">
-            <span>${subj.shortName}</span>
-            <span class="text-[11px] px-1.5 py-0.5 rounded-md ${isActive ? 'bg-white/25 text-white' : 'bg-white text-pink-700'}">
-              ${st.percent}%
-            </span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function renderFilterPills() {
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        const isActive = btn.dataset.filter === activeFilter;
-        if (isActive) {
-          btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition bg-pink-600 text-white shadow-sm';
-        } else {
-          btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs font-bold transition text-plumsoft hover:bg-pink-100';
-        }
-      });
-    }
-
-    function renderActiveSubject() {
-      const subj = SUBJECTS.find(s => s.id === activeSubjectId) || SUBJECTS[0];
-      const st = getSubjectStats(subj);
-
-      // Render Subject Header
-      const headerEl = document.getElementById('active-subject-header');
-      headerEl.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="px-3 py-0.5 rounded-full text-xs font-extrabold text-white bg-gradient-to-r ${subj.gradient}">
-                Code ${subj.code}
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-100 text-pink-700 border border-pink-200">
-                Exam: ${subj.examDate} (${subj.examDay})
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200">
-                ${subj.theoryMarks}
-              </span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-plum">${subj.name}</h2>
-          </div>
-
-          <div class="sm:text-right">
-            <div class="text-2xl font-extrabold text-pink-700 leading-none">${st.percent}%</div>
-            <div class="text-xs font-semibold text-plumsoft mt-1">${st.masteredChapters} of ${st.totalChapters} Mastered</div>
-          </div>
-        </div>
-
-        <div class="w-full h-3 bg-pink-100 rounded-full overflow-hidden mt-3.5">
-          <div class="h-full rounded-full bg-gradient-to-r ${subj.gradient} transition-all duration-500" style="width: ${st.percent}%;"></div>
-        </div>
-
-        ${subj.alert ? `
-          <div class="mt-3.5 p-3 rounded-2xl bg-rose-50 border-2 border-rose-300 text-xs sm:text-sm font-bold text-rose-800">
-            ${subj.alert}
-          </div>
-        ` : ''}
-
-        <div class="mt-3 px-3.5 py-2.5 rounded-2xl bg-pink-50/80 border border-pink-200/80 text-xs text-plumsoft font-medium flex items-start gap-2">
-          <span>💖</span>
-          <span><strong>Exam Tip:</strong> ${subj.tip}</span>
-        </div>
-      `;
-
-      // Render Chapters Grouped by Unit/Section
-      const container = document.getElementById('chapters-container');
-      const query = searchQuery.trim().toLowerCase();
-      let renderedCount = 0;
-
-      const html = subj.groups.map(group => {
-        const filteredChapters = group.chapters.filter(ch => {
-          const mastered = isChapterMastered(ch.id);
-          if (activeFilter === 'mastered' && !mastered) return false;
-          if (activeFilter === 'inprogress' && mastered) return false;
-          if (query) {
-            const hay = `${ch.title} ${ch.desc} ${ch.tag || ''}`.toLowerCase();
-            if (!hay.includes(query)) return false;
-          }
-          return true;
+    function updateHeroStats() {
+      let totalSteps = 0;
+      let doneSteps = 0;
+      SYLLABUS_DATA.forEach(subj => {
+        subj.chapters.forEach(ch => {
+          totalSteps += 3;
+          const arr = progressState[ch.id] || [false, false, false];
+          doneSteps += arr.filter(Boolean).length;
         });
+      });
+      const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+      document.getElementById("overall-fill").style.width = `${pct}%`;
+      document.getElementById("overall-text").textContent = `Syllabus Mastery: ${pct}% (${doneSteps}/${totalSteps} steps)`;
 
-        if (filteredChapters.length === 0) return '';
-        renderedCount += filteredChapters.length;
+      const today = getTodayStr();
+      let todayMins = 0;
+      let allMins = 0;
+      studyLogs.forEach(log => {
+        allMins += log.minutes;
+        if (log.date === today) todayMins += log.minutes;
+      });
+      document.getElementById("today-hero-text").textContent = `Today: ${formatMinutes(todayMins)}`;
+      document.getElementById("hero-hours-badge").textContent = `${(allMins / 60).toFixed(1)}h Logged`;
+    }
 
-        const cardsHtml = filteredChapters.map(ch => {
-          const stCh = getChapterState(ch.id);
-          const mastered = stCh.read && stCh.pyq && stCh.rev;
+    function renderSubjectPills() {
+      const wrap = document.getElementById("subject-pills");
+      let html = `<button class="subj-pill ${selectedSubjectFilter === "ALL" ? "active" : ""}" onclick="setSubjectFilter('ALL')">All Subjects</button>`;
+      SYLLABUS_DATA.forEach(s => {
+        html += `<button class="subj-pill ${selectedSubjectFilter === s.id ? "active" : ""}" onclick="setSubjectFilter('${s.id}')">${s.name}</button>`;
+      });
+      wrap.innerHTML = html;
+    }
 
-          return `
-            <div class="rounded-2xl p-3.5 sm:p-4 border transition-all duration-200 ${
-              mastered
-                ? 'bg-gradient-to-r from-pink-50/90 via-rose-50/80 to-fuchsia-50/90 border-pink-300 shadow-sm'
-                : 'bg-white/95 border-pink-100 hover:border-pink-300'
-            }">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                    ${mastered ? `
-                      <span class="animate-pop inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-600 text-white text-[11px] font-bold">
-                        ✓ Mastered
-                      </span>
-                    ` : ''}
-                    ${ch.tag ? `
-                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                        ch.highWeight
-                          ? 'bg-rose-100 text-rose-700 border border-rose-200'
-                          : 'bg-pink-50 text-plumsoft border border-pink-200/80'
-                      }">
-                        ${ch.highWeight ? '⭐ ' : ''}${ch.tag}
-                      </span>
-                    ` : ''}
-                  </div>
-                  <h4 class="text-sm sm:text-base font-bold text-plum leading-snug ${mastered ? 'text-pink-900' : ''}">
-                    ${ch.title}
-                  </h4>
-                  <p class="text-xs text-plumsoft mt-0.5 leading-relaxed">${ch.desc}</p>
+    function setSubjectFilter(id) {
+      selectedSubjectFilter = id;
+      renderSubjectPills();
+      renderSyllabus();
+    }
+
+    function renderSyllabus() {
+      const container = document.getElementById("syllabus-container");
+      const filtered = selectedSubjectFilter === "ALL"
+        ? SYLLABUS_DATA
+        : SYLLABUS_DATA.filter(s => s.id === selectedSubjectFilter);
+
+      let html = "";
+      filtered.forEach(subj => {
+        let sTotal = subj.chapters.length * 3;
+        let sDone = 0;
+        subj.chapters.forEach(ch => {
+          const arr = progressState[ch.id] || [false, false, false];
+          sDone += arr.filter(Boolean).length;
+        });
+        const sPct = Math.round((sDone / sTotal) * 100);
+
+        html += `
+          <div class="subject-block">
+            <div class="subj-header">
+              <div>
+                <div class="subj-name">${subj.name}</div>
+                <span class="subj-tag">${subj.tag}</span>
+              </div>
+              <div class="subj-pct">${sPct}%</div>
+            </div>
+            <div class="mini-bar"><div class="mini-bar-fill" style="width:${sPct}%"></div></div>
+        `;
+
+        subj.chapters.forEach(ch => {
+          const arr = progressState[ch.id] || [false, false, false];
+          const isMastered = arr[0] && arr[1] && arr[2];
+          html += `
+            <div class="chapter-item">
+              <div class="ch-top">
+                <div>
+                  <div class="ch-title">${ch.title}</div>
+                  <div class="ch-sub">${ch.sub}</div>
                 </div>
-
-                <!-- 3-Step Mastery Quick-Tap Pills -->
-                <div class="flex items-center gap-2 shrink-0 pt-1 sm:pt-0">
-                  ${renderStepPill(ch.id, 'read', 'Read', stCh.read, 'bg-pink-600 border-pink-600 text-white')}
-                  ${renderStepPill(ch.id, 'pyq', 'PYQ', stCh.pyq, 'bg-rose-500 border-rose-500 text-white')}
-                  ${renderStepPill(ch.id, 'rev', 'Rev', stCh.rev, 'bg-fuchsia-600 border-fuchsia-600 text-white')}
-                </div>
+                ${isMastered ? `<span class="ch-badge-done">Mastered</span>` : ""}
+              </div>
+              <div class="step-btns">
+                <button class="step-btn ${arr[0] ? "checked" : ""}" onclick="toggleStep('${ch.id}', 0)">
+                  ${arr[0] ? "✓ " : ""}1. Read & Notes
+                </button>
+                <button class="step-btn ${arr[1] ? "checked" : ""}" onclick="toggleStep('${ch.id}', 1)">
+                  ${arr[1] ? "✓ " : ""}2. Practice/PYQ
+                </button>
+                <button class="step-btn ${arr[2] ? "checked" : ""}" onclick="toggleStep('${ch.id}', 2)">
+                  ${arr[2] ? "✓ " : ""}3. Revised
+                </button>
               </div>
             </div>
           `;
-        }).join('');
+        });
 
-        return `
-          <div class="glass-card rounded-3xl p-4 sm:p-5">
-            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-pink-700 mb-3 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gradient-to-r ${subj.gradient}"></span>
-              ${group.title}
-            </h3>
-            <div class="space-y-2.5">
-              ${cardsHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
+        html += `</div>`;
+      });
 
-      if (renderedCount === 0) {
-        container.innerHTML = `
-          <div class="glass-card rounded-3xl p-8 text-center">
-            <div class="text-3xl mb-2">🌷</div>
-            <p class="text-sm font-bold text-plum">No chapters match this filter.</p>
-            <p class="text-xs text-plumsoft mt-1">Try switching to "All" or clearing your search box.</p>
-          </div>
-        `;
-      } else {
-        container.innerHTML = html;
+      container.innerHTML = html;
+    }
+
+    // Study Time Log Logic
+    function populateSelects() {
+      const logSubj = document.getElementById("log-subject");
+      const timerSubj = document.getElementById("timer-subject");
+      const histFilter = document.getElementById("history-filter");
+
+      SYLLABUS_DATA.forEach(s => {
+        const opt1 = new Option(s.name, s.id);
+        const opt2 = new Option(s.name, s.id);
+        const opt3 = new Option(s.name, s.id);
+        logSubj.add(opt1);
+        timerSubj.add(opt2);
+        histFilter.add(opt3);
+      });
+
+      document.getElementById("log-date").value = getTodayStr();
+    }
+
+    function setDuration(h, m) {
+      document.getElementById("log-hours").value = h;
+      document.getElementById("log-mins").value = m;
+    }
+
+    function addStudyEntry(date, subjectId, minutes, topic, source) {
+      if (minutes <= 0) {
+        showToast("Please enter at least 1 minute!");
+        return;
+      }
+      const subjObj = SYLLABUS_DATA.find(s => s.id === subjectId) || SYLLABUS_DATA[0];
+      studyLogs.unshift({
+        id: Date.now() + Math.random(),
+        date,
+        subjectId: subjObj.id,
+        subjectName: subjObj.name,
+        minutes,
+        topic: topic.trim() || "General Study & Revision",
+        source
+      });
+      localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(studyLogs));
+      updateHeroStats();
+      renderTimeLog();
+      showToast(`Logged ${formatMinutes(minutes)} for ${subjObj.name}!`);
+    }
+
+    function addManualLog() {
+      const date = document.getElementById("log-date").value || getTodayStr();
+      const subjectId = document.getElementById("log-subject").value;
+      const hrs = parseInt(document.getElementById("log-hours").value || "0", 10);
+      const mins = parseInt(document.getElementById("log-mins").value || "0", 10);
+      const topic = document.getElementById("log-topic").value;
+
+      const totalMins = (hrs * 60) + mins;
+      addStudyEntry(date, subjectId, totalMins, topic, "Manual");
+      document.getElementById("log-topic").value = "";
+    }
+
+    function deleteLog(id) {
+      studyLogs = studyLogs.filter(l => l.id !== id);
+      localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(studyLogs));
+      updateHeroStats();
+      renderTimeLog();
+      showToast("Session removed");
+    }
+
+    function editDailyGoal() {
+      const currentHrs = (dailyGoalMins / 60).toFixed(1);
+      const input = prompt("Set daily study goal in hours (e.g., 5 or 6.5):", currentHrs);
+      if (input !== null) {
+        const val = parseFloat(input);
+        if (!isNaN(val) && val > 0 && val <= 18) {
+          dailyGoalMins = Math.round(val * 60);
+          localStorage.setItem(STORAGE_KEY_GOAL, String(dailyGoalMins));
+          renderTimeLog();
+          showToast(`Daily goal updated to ${formatMinutes(dailyGoalMins)}`);
+        }
       }
     }
 
-    function renderStepPill(chId, stepKey, label, active, activeClasses) {
-      return `
-        <button type="button" onclick="toggleChapterStep('${chId}', '${stepKey}')"
-          aria-pressed="${active}"
-          class="min-w-[66px] py-2 px-3 rounded-xl text-xs font-bold border transition active:scale-95 flex items-center justify-center gap-1 ${
-            active
-              ? `${activeClasses} shadow-sm`
-              : 'bg-pink-50/70 border-pink-200 text-plumsoft hover:bg-pink-100'
-          }">
-          <span>${active ? '✓' : '+'}</span>
-          <span>${label}</span>
-        </button>
-      `;
-    }
+    function renderTimeLog() {
+      const today = getTodayStr();
+      const sevenDaysAgo = new Date();
+      sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+      const weekCutoff = sevenDaysAgo.toISOString().slice(0, 10);
 
-    function renderTimetable() {
-      const container = document.getElementById('timetable-list');
-      container.innerHTML = TIMETABLE.map((item, idx) => {
-        const subj = SUBJECTS.find(s => s.id === item.subjectId);
-        const st = subj ? getSubjectStats(subj) : { percent: 0 };
+      let todayMins = 0;
+      let weekMins = 0;
+      let totalMins = 0;
+      const subjTotals = {};
+      SYLLABUS_DATA.forEach(s => subjTotals[s.id] = 0);
 
-        return `
-          <div class="rounded-2xl p-4 border transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-            item.alert
-              ? 'bg-rose-50/90 border-2 border-rose-400 shadow-sm'
-              : 'bg-white/95 border-pink-200/80 hover:border-pink-300'
-          }">
-            <div class="flex items-start sm:items-center gap-3.5">
-              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${subj ? subj.gradient : 'from-pink-500 to-rose-500'} text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
-                #${idx + 1}
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-extrabold text-pink-700">${item.date}</span>
-                  <span class="text-xs text-plumsoft font-medium">• ${item.day}</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-extrabold text-plum mt-0.5">${item.subject}</h3>
-                <div class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                  item.alert
-                    ? 'bg-rose-600 text-white'
-                    : 'bg-pink-100/90 text-pink-800'
-                }">
-                  ${item.gap}
-                </div>
-              </div>
+      studyLogs.forEach(log => {
+        totalMins += log.minutes;
+        if (log.date === today) todayMins += log.minutes;
+        if (log.date >= weekCutoff) weekMins += log.minutes;
+        if (subjTotals[log.subjectId] !== undefined) {
+          subjTotals[log.subjectId] += log.minutes;
+        }
+      });
+
+      document.getElementById("kpi-today").textContent = formatMinutes(todayMins);
+      document.getElementById("kpi-week").textContent = formatMinutes(weekMins);
+      document.getElementById("kpi-total").textContent = formatMinutes(totalMins);
+
+      const goalPct = Math.min(100, Math.round((todayMins / dailyGoalMins) * 100));
+      document.getElementById("goal-label").textContent =
+        `Daily Goal: ${formatMinutes(todayMins)} / ${formatMinutes(dailyGoalMins)} (${goalPct}%)`;
+      document.getElementById("goal-fill").style.width = `${goalPct}%`;
+
+      // Subject Breakdown
+      const breakdownEl = document.getElementById("subject-hours-breakdown");
+      const maxSubjMins = Math.max(60, ...Object.values(subjTotals));
+      let bHtml = "";
+      SYLLABUS_DATA.forEach(s => {
+        const mins = subjTotals[s.id] || 0;
+        const barPct = Math.round((mins / maxSubjMins) * 100);
+        bHtml += `
+          <div class="subj-hour-row">
+            <div class="subj-hour-top">
+              <span>${s.name}</span>
+              <span style="color:var(--pink-primary)">${formatMinutes(mins)}</span>
             </div>
-
-            <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-pink-100">
-              <div class="text-xs font-bold text-plumsoft">
-                Prep: <span class="text-pink-700">${st.percent}%</span>
-              </div>
-              <button type="button" onclick="openSubject('${item.subjectId}')"
-                class="px-3.5 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 text-xs font-bold border border-pink-200 transition active:scale-95">
-                Study →
-              </button>
+            <div class="mini-bar" style="margin-bottom:4px;">
+              <div class="mini-bar-fill" style="width:${barPct}%"></div>
             </div>
           </div>
         `;
-      }).join('');
-    }
+      });
+      breakdownEl.innerHTML = bHtml;
 
-    function renderGoals() {
-      const listEl = document.getElementById('goals-list');
-      const doneCount = goals.filter(g => g.done).length;
-      document.getElementById('goals-count-badge').textContent = `${doneCount}/${goals.length} Done`;
+      // History List
+      const filter = document.getElementById("history-filter").value;
+      const filteredLogs = filter === "ALL"
+        ? studyLogs
+        : studyLogs.filter(l => l.subjectId === filter);
 
-      if (goals.length === 0) {
-        listEl.innerHTML = `
-          <div class="rounded-2xl p-6 bg-pink-50/60 border border-dashed border-pink-200 text-center">
-            <p class="text-xs sm:text-sm font-semibold text-plumsoft">No targets yet for today!</p>
-            <p class="text-xs text-pink-500 mt-1">Add 3–5 small goals above to stay focused.</p>
-          </div>
-        `;
+      const listEl = document.getElementById("log-history-list");
+      if (!filteredLogs.length) {
+        listEl.innerHTML = `<div class="empty-msg">No study sessions logged yet. Add your first session above!</div>`;
         return;
       }
 
-      listEl.innerHTML = goals.map(g => `
-        <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl border transition ${
-          g.done ? 'bg-pink-50/80 border-pink-200' : 'bg-white border-pink-100'
-        }">
-          <button type="button" onclick="toggleGoal('${g.id}')" class="flex items-center gap-2.5 flex-1 text-left min-w-0">
-            <span class="w-5 h-5 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 border transition ${
-              g.done ? 'bg-pink-600 border-pink-600 text-white' : 'bg-white border-pink-300 text-transparent'
-            }">✓</span>
-            <span class="text-sm font-medium truncate ${g.done ? 'line-through text-pink-400' : 'text-plum'}">
-              ${escapeHtml(g.text)}
-            </span>
-          </button>
-          <button type="button" onclick="deleteGoal('${g.id}')" aria-label="Delete target"
-            class="p-1.5 rounded-lg text-pink-400 hover:text-rose-600 hover:bg-rose-50 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+      listEl.innerHTML = filteredLogs.map(log => `
+        <div class="log-item">
+          <div>
+            <div class="log-subj">${log.subjectName}</div>
+            <div class="log-meta">${log.date} • ${log.topic} (${log.source})</div>
+          </div>
+          <div class="log-right">
+            <span class="log-dur">${formatMinutes(log.minutes)}</span>
+            <button class="del-btn" onclick="deleteLog(${log.id})" title="Delete">×</button>
+          </div>
         </div>
-      `).join('');
+      `).join("");
     }
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      })[m]);
-    }
-
-    function renderAll() {
-      renderOverallHeader();
-      renderNavigation();
-      renderOverviewGrid();
-      renderSubjectTabs();
-      renderFilterPills();
-      renderActiveSubject();
-      renderTimetable();
-      renderGoals();
-    }
-
-    /* =========================================================================
-       6. INTERACTION HANDLERS
-       ========================================================================= */
-    window.openSubject = function(subjectId) {
-      activeSubjectId = subjectId;
-      activeView = 'subjects';
-      activeFilter = 'all';
-      searchQuery = '';
-      const searchInput = document.getElementById('chapter-search');
-      if (searchInput) searchInput.value = '';
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    window.selectSubject = function(subjectId) {
-      activeSubjectId = subjectId;
-      activeFilter = 'all';
-      searchQuery = '';
-      const searchInput = document.getElementById('chapter-search');
-      if (searchInput) searchInput.value = '';
-      renderSubjectTabs();
-      renderFilterPills();
-      renderActiveSubject();
-    };
-
-    window.toggleChapterStep = function(chId, stepKey) {
-      const current = getChapterState(chId);
-      const wasMastered = current.read && current.pyq && current.rev;
-      const updated = { ...current, [stepKey]: !current[stepKey] };
-      progress[chId] = updated;
-      saveProgress();
-
-      const nowMastered = updated.read && updated.pyq && updated.rev;
-      if (!wasMastered && nowMastered) {
-        showToast('🎉 Chapter Mastered! Amazing work!');
-      }
-
-      renderOverallHeader();
-      renderOverviewGrid();
-      renderSubjectTabs();
-      renderActiveSubject();
-      renderTimetable();
-    };
-
-    window.toggleGoal = function(goalId) {
-      goals = goals.map(g => g.id === goalId ? { ...g, done: !g.done } : g);
-      saveGoals();
-      renderGoals();
-    };
-
-    window.deleteGoal = function(goalId) {
-      goals = goals.filter(g => g.id !== goalId);
-      saveGoals();
-      renderGoals();
-    };
-
-    /* =========================================================================
-       7. POMODORO FOCUS TIMER (WITH GENTLE WEB AUDIO CHIME)
-       ========================================================================= */
-    let timerDurationSec = 25 * 60;
-    let timerRemainingSec = 25 * 60;
-    let timerInterval = null;
-    let timerLabel = 'Focus 25m';
-
-    function playGentleChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.14);
-          gain.gain.setValueAtTime(0.12, now + i * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.5);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.14);
-          osc.stop(now + i * 0.14 + 0.5);
-        });
-      } catch (e) {
-        // Ignore audio errors if blocked by browser policy
-      }
-    }
-
+    // Focus Timer Logic
     function updateTimerUI() {
-      const mins = Math.floor(timerRemainingSec / 60);
-      const secs = timerRemainingSec % 60;
-      document.getElementById('timer-display').textContent =
-        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      document.getElementById('timer-mode-label').textContent = timerLabel;
-
-      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
-        const isSelected = Number(btn.dataset.minutes) * 60 === timerDurationSec;
-        if (isSelected) {
-          btn.className = 'timer-preset-btn py-2 px-1 rounded-xl text-xs font-bold border transition bg-pink-600 text-white border-pink-600 shadow-sm';
-        } else {
-          btn.className = 'timer-preset-btn py-2 px-1 rounded-xl text-xs font-bold border transition bg-pink-50 text-plumsoft border-pink-200 hover:bg-pink-100';
-        }
-      });
+      const m = Math.floor(timerRemainingSeconds / 60);
+      const s = timerRemainingSeconds % 60;
+      document.getElementById("timer-display").textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
-    function startTimer() {
-      if (timerInterval) return;
-      document.getElementById('timer-status-badge').textContent = 'Running 🌸';
-      timerInterval = setInterval(() => {
-        if (timerRemainingSec > 0) {
-          timerRemainingSec--;
-          updateTimerUI();
-        } else {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          document.getElementById('timer-status-badge').textContent = 'Completed! 🎉';
-          playGentleChime();
-          showToast(`✨ ${timerLabel} complete! Great job!`);
-        }
-      }, 1000);
-    }
-
-    function pauseTimer() {
-      if (timerInterval) {
+    function setTimerMinutes(mins, btn) {
+      if (isTimerRunning) {
         clearInterval(timerInterval);
-        timerInterval = null;
-        document.getElementById('timer-status-badge').textContent = 'Paused';
+        isTimerRunning = false;
+        document.getElementById("timer-start-btn").textContent = "Start Timer";
+      }
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      timerTotalSeconds = mins * 60;
+      timerRemainingSeconds = mins * 60;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timer-start-btn");
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.textContent = "Resume Timer";
+      } else {
+        isTimerRunning = true;
+        btn.textContent = "Pause Timer";
+        timerInterval = setInterval(() => {
+          if (timerRemainingSeconds > 0) {
+            timerRemainingSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            btn.textContent = "Start Timer";
+            const completedMins = Math.round(timerTotalSeconds / 60);
+            const subjId = document.getElementById("timer-subject").value;
+            const topic = document.getElementById("timer-topic").value || "Focus Timer Session";
+            addStudyEntry(getTodayStr(), subjId, completedMins, topic, "Timer");
+            timerRemainingSeconds = timerTotalSeconds;
+            updateTimerUI();
+          }
+        }, 1000);
       }
     }
 
     function resetTimer() {
-      pauseTimer();
-      timerRemainingSec = timerDurationSec;
-      document.getElementById('timer-status-badge').textContent = 'Ready';
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      document.getElementById("timer-start-btn").textContent = "Start Timer";
+      timerRemainingSeconds = timerTotalSeconds;
       updateTimerUI();
     }
 
-    /* =========================================================================
-       8. INITIALIZATION & EVENT LISTENERS
-       ========================================================================= */
-    document.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
+    function finishAndLogTimer() {
+      const elapsedSecs = timerTotalSeconds - timerRemainingSeconds;
+      const elapsedMins = Math.floor(elapsedSecs / 60);
+      if (elapsedMins < 1) {
+        showToast("Study at least 1 minute to log!");
+        return;
+      }
+      const subjId = document.getElementById("timer-subject").value;
+      const topic = document.getElementById("timer-topic").value || "Focus Timer Session";
+      addStudyEntry(getTodayStr(), subjId, elapsedMins, topic, "Timer");
+      resetTimer();
+    }
 
-      // Navigation tabs
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeView = btn.dataset.view;
-          renderNavigation();
-        });
-      });
+    // Export / Import Backup
+    function exportBackup() {
+      const data = {
+        progress: progressState,
+        logs: studyLogs,
+        dailyGoalMins
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ishita-isc2027-backup-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup downloaded!");
+    }
 
-      // Quote rotator
-      document.getElementById('next-quote-btn').addEventListener('click', () => {
-        quoteIdx = (quoteIdx + 1) % QUOTES.length;
-        document.getElementById('quote-text').textContent = QUOTES[quoteIdx];
-      });
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.progress) progressState = parsed.progress;
+          if (parsed.logs) studyLogs = parsed.logs;
+          if (parsed.dailyGoalMins) dailyGoalMins = parsed.dailyGoalMins;
+          localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressState));
+          localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(studyLogs));
+          localStorage.setItem(STORAGE_KEY_GOAL, String(dailyGoalMins));
+          renderSyllabus();
+          renderTimeLog();
+          updateHeroStats();
+          showToast("Backup restored!");
+        } catch {
+          showToast("Invalid backup file");
+        }
+      };
+      reader.readAsText(file);
+    }
 
-      // Search input
-      document.getElementById('chapter-search').addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderActiveSubject();
-      });
-
-      // Filter pills
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter;
-          renderFilterPills();
-          renderActiveSubject();
-        });
-      });
-
-      // Timer preset buttons
-      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          pauseTimer();
-          timerDurationSec = Number(btn.dataset.minutes) * 60;
-          timerRemainingSec = timerDurationSec;
-          timerLabel = btn.dataset.label;
-          document.getElementById('timer-status-badge').textContent = 'Ready';
-          updateTimerUI();
-        });
-      });
-
-      document.getElementById('timer-start-btn').addEventListener('click', startTimer);
-      document.getElementById('timer-pause-btn').addEventListener('click', pauseTimer);
-      document.getElementById('timer-reset-btn').addEventListener('click', resetTimer);
-
-      // Daily goals form
-      document.getElementById('goal-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('goal-input');
-        const text = input.value.trim();
-        if (!text) return;
-        goals.unshift({ id: String(Date.now()), text, done: false });
-        saveGoals();
-        input.value = '';
-        renderGoals();
-        showToast('✨ Daily target added!');
-      });
-
-      // Custom Reset Confirmation Modal
-      const resetModal = document.getElementById('reset-modal');
-      document.getElementById('open-reset-modal-btn').addEventListener('click', () => {
-        resetModal.classList.remove('hidden');
-        resetModal.classList.add('flex');
-      });
-      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
-        resetModal.classList.add('hidden');
-        resetModal.classList.remove('flex');
-      });
-      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
-        progress = {};
-        goals = [];
-        saveProgress();
-        saveGoals();
-        resetModal.classList.add('hidden');
-        resetModal.classList.remove('flex');
-        renderAll();
-        showToast('🌸 All progress has been reset.');
-      });
-
-      updateTimerUI();
-      renderAll();
-    });
+    // Init
+    populateSelects();
+    renderSubjectPills();
+    renderSyllabus();
+    renderTimeLog();
+    updateHeroStats();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
